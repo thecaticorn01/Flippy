@@ -175,6 +175,121 @@ fun applyInAppLocale(context: Context) {
     }
 }
 
+@Composable
+private fun LanguagePickerDialog(
+    selectedTag: String,
+    accentColor: Color,
+    onDismiss: () -> Unit,
+    onSelect: (String) -> Unit,
+) {
+    var query by remember { mutableStateOf("") }
+    val systemLabel = stringResource(R.string.language_system)
+
+    val rows = remember(query, systemLabel) {
+        val q = query.trim().lowercase()
+        val base = buildList {
+            add(Triple(LanguageCatalog.SYSTEM, systemLabel, "AUTO"))
+            LanguageCatalog.languages.forEach { lang ->
+                add(Triple(lang.tag, lang.nativeName, lang.badge))
+            }
+        }
+        if (q.isEmpty()) {
+            base
+        } else {
+            base.filter { (tag, native, badge) ->
+                val english = LanguageCatalog.find(tag)?.englishName.orEmpty()
+                tag.contains(q) ||
+                    native.lowercase().contains(q) ||
+                    english.lowercase().contains(q) ||
+                    badge.lowercase().contains(q)
+            }
+        }
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Column {
+                Text(
+                    stringResource(R.string.language_picker_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    stringResource(R.string.language_picker_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        text = {
+            Column {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    singleLine = true,
+                    placeholder = { Text(stringResource(R.string.language_picker_search)) },
+                    leadingIcon = {
+                        Icon(Icons.Default.Search, contentDescription = null)
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(8.dp))
+                LazyColumn(modifier = Modifier.heightIn(max = 380.dp)) {
+                    items(rows, key = { it.first }) { (tag, label, badge) ->
+                        val selected = tag == selectedTag ||
+                            (tag != LanguageCatalog.SYSTEM && LanguageCatalog.find(selectedTag)?.tag == tag)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { onSelect(tag) }
+                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(34.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(
+                                        if (selected) accentColor.copy(alpha = 0.18f)
+                                        else MaterialTheme.colorScheme.surfaceVariant
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    badge,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (selected) accentColor
+                                    else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Text(
+                                label,
+                                modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            RadioButton(
+                                selected = selected,
+                                onClick = { onSelect(tag) }
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.close))
+            }
+        }
+    )
+}
+
 data class BleDeviceItem(
     val name: String,
     val spammerFactory: () -> Spammer
@@ -3315,6 +3430,7 @@ fun SettingsScreen(spamViewModel: SpamViewModel, flippyViewModel: FlippyViewMode
 
                     val generalItems = 3
 
+                    var languagePickerOpen by remember { mutableStateOf(false) }
 
                     MaterialCard(
                         modifier = Modifier.fillMaxWidth(),
@@ -3322,39 +3438,60 @@ fun SettingsScreen(spamViewModel: SpamViewModel, flippyViewModel: FlippyViewMode
                         shape = getSegmentedShape(0, generalItems),
                         contentPadding = 16.dp
                     ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Default.Language,
-                                    contentDescription = null,
-                                    tint = accentColor,
-                                    modifier = Modifier.size(24.dp)
-                                )
-                                Spacer(Modifier.width(12.dp))
+                        val currentLanguageLabel = if (appLanguage == LanguageCatalog.SYSTEM) {
+                            stringResource(R.string.language_system)
+                        } else {
+                            LanguageCatalog.find(appLanguage)?.nativeName ?: "English"
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { languagePickerOpen = true }
+                                .padding(vertical = 2.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Language,
+                                contentDescription = null,
+                                tint = accentColor,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     stringResource(R.string.settings_language),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
+                                Text(
+                                    currentLanguageLabel,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
-                            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                                listOf(
-                                    stringResource(R.string.language_english) to "en",
-                                    stringResource(R.string.language_russian) to "ru",
-                                ).forEachIndexed { index, (label, language) ->
-                                    SegmentedButton(
-                                        selected = appLanguage == language,
-                                        onClick = {
-                                            spamViewModel.setAppLanguage(language)
-                                            applyInAppLocale(context)
-                                        },
-                                        shape = SegmentedButtonDefaults.itemShape(index, 2),
-                                        label = { Text(label) },
-                                    )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                    }
+
+                    if (languagePickerOpen) {
+                        LanguagePickerDialog(
+                            selectedTag = appLanguage,
+                            accentColor = accentColor,
+                            onDismiss = { languagePickerOpen = false },
+                            onSelect = { tag ->
+                                languagePickerOpen = false
+                                if (tag != appLanguage) {
+                                    spamViewModel.setAppLanguage(tag)
+                                    applyInAppLocale(context)
                                 }
                             }
-                        }
+                        )
                     }
 
 
@@ -5767,7 +5904,9 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
     val animatedBackgroundEnabled: StateFlow<Boolean> = _animatedBackgroundEnabled
     private val _expressiveEnabled = MutableStateFlow(prefs.getBoolean("md3_expressive", true))
     val expressiveEnabled: StateFlow<Boolean> = _expressiveEnabled
-    private val _appLanguage = MutableStateFlow(prefs.getString("app_language", "en") ?: "en")
+    private val _appLanguage = MutableStateFlow(
+        LanguageCatalog.normalizeTag(prefs.getString("app_language", LanguageCatalog.SYSTEM))
+    )
     val appLanguage: StateFlow<String> = _appLanguage
     private val _cyclicDolphinAnimationEnabled = MutableStateFlow(prefs.getBoolean("cyclic_dolphin_animation_enabled", false))
     val cyclicDolphinAnimationEnabled: StateFlow<Boolean> = _cyclicDolphinAnimationEnabled
@@ -5909,7 +6048,7 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
     }
 
     fun setAppLanguage(language: String) {
-        val normalized = if (language == "en") "en" else "ru"
+        val normalized = LanguageCatalog.normalizeTag(language)
         prefs.edit { putString("app_language", normalized) }
         _appLanguage.value = normalized
     }

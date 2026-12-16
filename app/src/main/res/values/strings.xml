@@ -683,6 +683,10 @@
     <string name="ble_company_code_line">Company code: 0x%1$04X • %2$s</string>
     <string name="language_english">English</string>
     <string name="language_russian">Russian</string>
+    <string name="language_system">System default</string>
+    <string name="language_picker_title">App language</string>
+    <string name="language_picker_subtitle">Interface language. Screens without a translation stay in English.</string>
+    <string name="language_picker_search">Search a language</string>
     <string name="theme_selection_title">Theme</string>
     <string name="theme_mode_auto_desc">Match system</string>
     <string name="theme_mode_dark_desc">Dark theme</string>

@@ -2,7 +2,6 @@
 <resources>
     <string name="ble_plugin_modes">Плагины</string>
     <string name="advertise_empty_presets">Вы пока не добавили ни одного устройства.</string>
-    <string name="app_name">Flippy</string>
     <string name="nav_modules">Функции</string>
     <string name="settings_personalisation">Персонализация</string>
     <string name="settings_bottom_panel">Нижняя панель</string>
@@ -382,6 +381,10 @@
     <string name="ir_user_remotes_title">Ваши пульты</string>
     <string name="language_english">Английский</string>
     <string name="language_russian">Русский</string>
+    <string name="language_system">Как в системе</string>
+    <string name="language_picker_title">Язык приложения</string>
+    <string name="language_picker_subtitle">Язык интерфейса. Экраны без перевода останутся на английском.</string>
+    <string name="language_picker_search">Поиск языка</string>
     <string name="mood_bad">Bad</string>
     <string name="mood_happy">Happy</string>
     <string name="mood_ok">Ok</string>
@@ -628,7 +631,6 @@
     <string name="smarttv_cast_title">SmartTV Cast</string>
     <string name="spam_status_current">Сейчас: %s</string>
     <string name="spam_status_empty">Сейчас: —</string>
-    <string name="splash_app_name">Flippy</string>
     <string name="start">Старт</string>
     <string name="stop">Стоп</string>
     <string name="success">Успешно</string>
@@ -1265,7 +1267,7 @@
     <string name="scooter_unlock">Открыть</string>
     <string name="scooter_perm_denied">Нужны разрешения Bluetooth и геолокации</string>
 
-    <!-- Ported from Dolphy: Cam Catch, Plugin Store, Bluetooth permission gate -->
+    <!-- Ported from Flippy: Cam Catch, Plugin Store, Bluetooth permission gate -->
     <string name="bluetooth_permission_explanation">Для этого раздела нужны поиск устройств и Bluetooth-подключение. Разрешение геолокации требуется Android для BLE-поиска. Другими разделами можно пользоваться без этого доступа.</string>
     <string name="bluetooth_permission_grant">Разрешить доступ</string>
     <string name="bluetooth_permission_settings">Открыть настройки приложения</string>
@@ -1332,7 +1334,7 @@
     <string name="store_updated">Обновлено</string>
     <string name="store_version">Версия</string>
 
-    <!-- Ported from Dolphy: TV Cast (Cast SDK) -->
+    <!-- Ported from Flippy: TV Cast (Cast SDK) -->
     <string name="cast_browser_hint">Другие телевизоры: откройте локальный сайт в браузере телевизора.</string>
     <string name="cast_discovery_failed">Не удалось найти телевизоры: %s</string>
     <string name="cast_failed">Не удалось отправить видео: %s</string>
@@ -1350,7 +1352,7 @@
     <string name="cast_sdk_card_title">ТВ-трансляция (Cast SDK)</string>
     <string name="cast_sdk_card_desc">Трансляция видео на устройства Google Cast и DLNA через Cast SDK</string>
 
-    <!-- Ported from Dolphy: rewritten BLE chat -->
+    <!-- Ported from Flippy: rewritten BLE chat -->
     <string name="bluetooth_enable_first">Включите Bluetooth и повторите попытку.</string>
     <string name="bluetooth_permission_required">Разрешите доступ к Bluetooth для этого раздела.</string>
     <string name="bluetooth_scan_failed">Поиск не запустился. Проверьте Bluetooth, разрешения и геолокацию.</string>
@@ -1400,20 +1402,20 @@
     <string name="usb_ir_connected_desc">Внешний USB-C IR модуль готов к отправке команд</string>
     <string name="dont_show_again">Больше не показывать</string>
 
-    <!-- Functions search (Dolphy-Enhanced) -->
+    <!-- Functions search (Flippy-Enhanced) -->
     <string name="functions_search_hint">Поиск функции</string>
     <string name="functions_search_empty">Нет функций по вашему запросу</string>
     <string name="cd_clear">Очистить</string>
     <string name="nrf_scanner_vendor_oui">Производитель (OUI)</string>
 
-    <!-- NFC card database (Dolphy-Enhanced) -->
+    <!-- NFC card database (Flippy-Enhanced) -->
     <string name="card_db_title">База карт</string>
     <string name="card_db_desc">Справочник NFC, транспортных и пропускных карт</string>
     <string name="card_db_search">Поиск карты, чипа, AID</string>
     <string name="card_db_all">Все</string>
     <string name="card_db_count">%1$d карт</string>
 
-    <!-- AI module generator (Dolphy-Enhanced) -->
+    <!-- AI module generator (Flippy-Enhanced) -->
     <string name="ai_title">Генератор модулей с ИИ</string>
     <string name="ai_card_desc">Сгенерировать заготовку плагина с помощью ИИ</string>
     <string name="ai_intro">Опишите модуль — совместимая с OpenAI модель напишет заготовку плагина. Код можно просмотреть до установки.</string>
