@@ -1063,4 +1063,14 @@
     <string name="settings_root_checking">Denetleniyor…</string>
     <string name="settings_root_yes">Root algılandı</string>
     <string name="settings_root_no">Root yok</string>
+    <string name="consent_title">Yalnızca eğitim ve yetkili kullanım</string>
+    <string name="consent_body">Flippy, kablosuz protokoller, NFC/RFID ve donanım emülasyonu için bir araştırma ve eğitim aracıdır.
+
+Her modül eğitim amaçlı ve sahibi olduğunuz ya da test etmeye açıkça yetkili olduğunuz ekipmanları test etmek için sunulmuştur. Bu uygulamayı üçüncü taraf cihazlara veya ağlara karşı kullanmak, onları bozmak, yakalamak veya taklit etmek çoğu ülkede yasa dışıdır.
+
+Yazarlar ve katkıcılar kötüye kullanımdan sorumlu tutulamaz. Devam ederek reşit olduğunuzu, uygulamayı yalnızca test etme yetkisine sahip olduğunuz sistemlerde kullanacağınızı ve bu koşulları kabul ettiğinizi onaylarsınız.</string>
+    <string name="consent_note">Cihazınızdan hiçbir şey çıkmaz: hesap yok, analitik yok, takip yok.</string>
+    <string name="consent_accept">Okudum ve kabul ediyorum</string>
+    <string name="consent_exit">Çıkış</string>
+    <string name="settings_consent_row">Kullanım koşulları</string>
 </resources>

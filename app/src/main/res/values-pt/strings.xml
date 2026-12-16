@@ -1063,4 +1063,14 @@
     <string name="settings_root_checking">A verificar…</string>
     <string name="settings_root_yes">Root detetado</string>
     <string name="settings_root_no">Sem root</string>
+    <string name="consent_title">Apenas uso educativo e autorizado</string>
+    <string name="consent_body">O Flippy é uma ferramenta de investigação e educação para protocolos sem fios, NFC/RFID e emulação de hardware.
+
+Cada módulo é fornecido para fins educativos e para testar equipamentos que possuis ou que estás explicitamente autorizado a testar. Usar esta aplicação contra dispositivos ou redes de terceiros, para os perturbar, intercetar ou personificar, é ilegal na maioria dos países.
+
+Os autores e colaboradores não assumem qualquer responsabilidade por uso indevido. Ao continuares confirmas ser maior de idade, usar a aplicação apenas em sistemas que podes testar e aceitar estes termos.</string>
+    <string name="consent_note">Nada sai do teu dispositivo: sem conta, sem análise, sem rastreio.</string>
+    <string name="consent_accept">Li e aceito</string>
+    <string name="consent_exit">Sair</string>
+    <string name="settings_consent_row">Termos de utilização</string>
 </resources>

@@ -1063,4 +1063,14 @@
     <string name="settings_root_checking">جارٍ الفحص…</string>
     <string name="settings_root_yes">تم اكتشاف root</string>
     <string name="settings_root_no">بدون root</string>
+    <string name="consent_title">للتعليم والاستخدام المصرّح به فقط</string>
+    <string name="consent_body">Flippy أداة بحث وتعليم للبروتوكولات اللاسلكية وتقنيات NFC/RFID ومحاكاة العتاد.
+
+كل وحدة متاحة لأغراض تعليمية ولاختبار أجهزة تملكها أو لديك تصريح صريح باختبارها. استخدام هذا التطبيق ضد أجهزة أو شبكات الآخرين، لتعطيلها أو اعتراضها أو انتحالها، غير قانوني في معظم البلدان.
+
+لا يتحمل المؤلفون والمساهمون أي مسؤولية عن سوء الاستخدام. بالمتابعة تؤكد أنك بالغ، وأنك ستستخدم التطبيق فقط على أنظمة يحق لك اختبارها، وأنك تقبل هذه الشروط.</string>
+    <string name="consent_note">لا شيء يترك جهازك: لا حساب ولا تحليلات ولا تتبّع.</string>
+    <string name="consent_accept">قرأت وأوافق</string>
+    <string name="consent_exit">خروج</string>
+    <string name="settings_consent_row">شروط الاستخدام</string>
 </resources>

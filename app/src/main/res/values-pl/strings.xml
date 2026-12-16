@@ -1063,4 +1063,14 @@
     <string name="settings_root_checking">Sprawdzanie…</string>
     <string name="settings_root_yes">Wykryto root</string>
     <string name="settings_root_no">Brak root</string>
+    <string name="consent_title">Tylko do nauki i autoryzowanego użycia</string>
+    <string name="consent_body">Flippy to narzędzie badawcze i edukacyjne do protokołów radiowych, NFC/RFID i emulacji sprzętu.
+
+Każdy moduł służy celom edukacyjnym i testowaniu urządzeń, które posiadasz lub do testowania których jesteś wyraźnie upoważniony. Używanie aplikacji przeciwko urządzeniom lub sieciom osób trzecich, aby je zakłócać, przechwytywać lub podszywać się pod nie, jest nielegalne w większości krajów.
+
+Autorzy i współtwórcy nie ponoszą odpowiedzialności za nadużycia. Kontynuując potwierdzasz, że jesteś pełnoletni, używasz aplikacji tylko na systemach, które możesz testować, i akceptujesz te warunki.</string>
+    <string name="consent_note">Nic nie opuszcza twojego urządzenia: brak konta, brak analityki, brak śledzenia.</string>
+    <string name="consent_accept">Przeczytałem i akceptuję</string>
+    <string name="consent_exit">Wyjdź</string>
+    <string name="settings_consent_row">Warunki użytkowania</string>
 </resources>
