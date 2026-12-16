@@ -1467,4 +1467,5 @@
     <string name="functions_search_hint">Search a function</string>
     <string name="functions_search_empty">No function matches your search</string>
     <string name="cd_clear">Clear</string>
+    <string name="nrf_scanner_vendor_oui">Vendor (OUI)</string>
 </resources>

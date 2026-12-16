@@ -32,6 +32,15 @@ fun NrfDeviceCard(
     var connectionState by remember { mutableStateOf<ConnectionState?>(null) }
     val colorScheme = MaterialTheme.colorScheme
 
+    // OUI vendor from the device's MAC, via the bundled nmap prefix table
+    // (~52k entries). BLE devices with random/private addresses resolve to
+    // "Unknown", so the row is hidden for those and only shown when known.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val ouiVendor = remember(device.address) {
+        com.droid.flippy.ble.smarthome.BleVendorDb.getVendorLabel(context, device.address)
+            .takeIf { it.isNotBlank() && !it.equals("Unknown", ignoreCase = true) }
+    }
+
     val (iconColor, icon) = when (device.type) {
         DeviceType.BLE_DEVICE -> Pair(Color(0xFF2196F3), Icons.Filled.Bluetooth)
         DeviceType.CLASSIC_DEVICE -> Pair(Color(0xFF9C27B0), Icons.Filled.Bluetooth)
@@ -178,6 +187,14 @@ fun NrfDeviceCard(
                         DetailRow(
                             label = stringResource(R.string.nrf_scanner_manufacturer),
                             value = device.manufacturerName,
+                            valueColor = Color.White
+                        )
+                    }
+
+                    if (ouiVendor != null) {
+                        DetailRow(
+                            label = stringResource(R.string.nrf_scanner_vendor_oui),
+                            value = ouiVendor,
                             valueColor = Color.White
                         )
                     }

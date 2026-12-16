@@ -1404,4 +1404,5 @@
     <string name="functions_search_hint">Поиск функции</string>
     <string name="functions_search_empty">Нет функций по вашему запросу</string>
     <string name="cd_clear">Очистить</string>
+    <string name="nrf_scanner_vendor_oui">Производитель (OUI)</string>
 </resources>
