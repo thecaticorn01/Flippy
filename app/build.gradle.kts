@@ -30,7 +30,10 @@ android {
 
 
         ndk {
-            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            // ARM only. x86/x86_64 exist for emulators and Intel Chromebooks,
+            // which no real phone uses, and cost ~7 MB of native libs. Build a
+            // debug variant (or re-add them locally) if you need emulator installs.
+            abiFilters += listOf("armeabi-v7a", "arm64-v8a")
         }
 
     }
