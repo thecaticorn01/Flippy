@@ -3936,20 +3936,24 @@ fun IRJammerScreen(navController: NavController? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val accentColor = MaterialTheme.colorScheme.primary
-    val jammerAssetPath = "Flipper-IRDB-main/ИК глушилка/IRjammer.ir"
+    // Prefer the ASCII asset path; some aapt2/packaging setups mangle or drop
+    // the non-ASCII "ИК глушилка" directory, which left the jammer with no
+    // signals to send. Fall back to the original Cyrillic path if present.
+    val jammerAssetCandidates = listOf(
+        "ir_jammer/IRjammer.ir",
+        "Flipper-IRDB-main/ИК глушилка/IRjammer.ir",
+    )
 
     var buttons by remember { mutableStateOf<List<IrButton>?>(null) }
     var sourceLabel by remember { mutableStateOf("IRjammer.ir") }
     LaunchedEffect(Unit) {
         val result = withContext(Dispatchers.IO) {
-
-            val desktop = File("C:/Users/loush/projects/Flippy/Flipper/IRjammer.ir")
-            val fromFile = if (desktop.isFile) IrRepository.parseIrFile(desktop) else emptyList()
-            if (fromFile.isNotEmpty()) {
-                desktop.name to fromFile
-            } else {
-                jammerAssetPath.substringAfterLast('/') to IrRepository.loadButtons(context, jammerAssetPath)
+            var loaded: List<IrButton> = emptyList()
+            for (path in jammerAssetCandidates) {
+                loaded = runCatching { IrRepository.loadButtons(context, path) }.getOrDefault(emptyList())
+                if (loaded.isNotEmpty()) break
             }
+            "IRjammer.ir" to loaded
         }
         sourceLabel = result.first
         buttons = result.second

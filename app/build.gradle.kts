@@ -83,6 +83,13 @@ android {
 
     androidResources {
         noCompress += "png"
+        // aapt2's default asset-ignore pattern drops any directory whose name
+        // starts with "_" (the "<dir>_*" token). The Flipper IR database ships
+        // its ~6,945 converted remotes under assets/Flipper-IRDB-main/_Converted_,
+        // so the whole "Standard Flipper Database" category was silently absent
+        // from the built APK. Keep the rest of the default pattern but drop the
+        // underscore rule so those remotes are packaged.
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini"
     }
     lint {
         checkReleaseBuilds = false
