@@ -1432,4 +1432,8 @@
     <string name="ai_install">Установить плагин</string>
     <string name="ai_installed">Установлено: %1$s</string>
     <string name="ai_saved">Провайдер сохранён</string>
+    <string name="settings_root_title">Root-доступ</string>
+    <string name="settings_root_checking">Проверка…</string>
+    <string name="settings_root_yes">Root обнаружен</string>
+    <string name="settings_root_no">Нет root</string>
 </resources>

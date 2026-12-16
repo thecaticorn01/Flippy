@@ -1059,4 +1059,8 @@
     <string name="ai_install">प्लगइन इंस्टॉल करें</string>
     <string name="ai_installed">इंस्टॉल हुआ: %1$s</string>
     <string name="ai_saved">प्रदाता सहेजा गया</string>
+    <string name="settings_root_title">रूट एक्सेस</string>
+    <string name="settings_root_checking">जाँच हो रही है…</string>
+    <string name="settings_root_yes">रूट मिला</string>
+    <string name="settings_root_no">रूट नहीं है</string>
 </resources>

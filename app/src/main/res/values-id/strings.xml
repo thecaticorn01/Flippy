@@ -1059,4 +1059,8 @@
     <string name="ai_install">Pasang plugin</string>
     <string name="ai_installed">Terpasang: %1$s</string>
     <string name="ai_saved">Penyedia disimpan</string>
+    <string name="settings_root_title">Akses root</string>
+    <string name="settings_root_checking">Memeriksa…</string>
+    <string name="settings_root_yes">Root terdeteksi</string>
+    <string name="settings_root_no">Tanpa root</string>
 </resources>

@@ -1059,4 +1059,8 @@
     <string name="ai_install">安装插件</string>
     <string name="ai_installed">已安装：%1$s</string>
     <string name="ai_saved">服务商已保存</string>
+    <string name="settings_root_title">Root 权限</string>
+    <string name="settings_root_checking">正在检测…</string>
+    <string name="settings_root_yes">已检测到 Root</string>
+    <string name="settings_root_no">无 Root</string>
 </resources>

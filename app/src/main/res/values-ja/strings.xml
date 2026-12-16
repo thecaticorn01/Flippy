@@ -1059,4 +1059,8 @@
     <string name="ai_install">プラグインをインストール</string>
     <string name="ai_installed">インストール済み: %1$s</string>
     <string name="ai_saved">プロバイダーを保存しました</string>
+    <string name="settings_root_title">Root 権限</string>
+    <string name="settings_root_checking">確認中…</string>
+    <string name="settings_root_yes">Root を検出</string>
+    <string name="settings_root_no">Root なし</string>
 </resources>

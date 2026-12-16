@@ -1059,4 +1059,8 @@
     <string name="other_bad_usb">BAD USB</string>
     <string name="other_bad_usb_desc">Script Ducky · gadget USB HID (root)</string>
     <string name="printer_available">Impresoras disponibles</string>
+    <string name="settings_root_title">Acceso root</string>
+    <string name="settings_root_checking">Comprobando…</string>
+    <string name="settings_root_yes">Root detectado</string>
+    <string name="settings_root_no">Sin root</string>
 </resources>

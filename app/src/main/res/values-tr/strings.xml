@@ -1059,4 +1059,8 @@
     <string name="ai_install">Eklentiyi kur</string>
     <string name="ai_installed">Kuruldu: %1$s</string>
     <string name="ai_saved">Sağlayıcı kaydedildi</string>
+    <string name="settings_root_title">Root erişimi</string>
+    <string name="settings_root_checking">Denetleniyor…</string>
+    <string name="settings_root_yes">Root algılandı</string>
+    <string name="settings_root_no">Root yok</string>
 </resources>

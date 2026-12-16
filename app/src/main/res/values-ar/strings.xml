@@ -1059,4 +1059,8 @@
     <string name="ai_install">تثبيت الإضافة</string>
     <string name="ai_installed">تم التثبيت: %1$s</string>
     <string name="ai_saved">تم حفظ المزوّد</string>
+    <string name="settings_root_title">صلاحية root</string>
+    <string name="settings_root_checking">جارٍ الفحص…</string>
+    <string name="settings_root_yes">تم اكتشاف root</string>
+    <string name="settings_root_no">بدون root</string>
 </resources>

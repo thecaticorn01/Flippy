@@ -1497,4 +1497,8 @@
     <string name="ai_install">Install plugin</string>
     <string name="ai_installed">Installed: %1$s</string>
     <string name="ai_saved">Provider saved</string>
+    <string name="settings_root_title">Root access</string>
+    <string name="settings_root_checking">Checking…</string>
+    <string name="settings_root_yes">Root detected</string>
+    <string name="settings_root_no">Not rooted</string>
 </resources>

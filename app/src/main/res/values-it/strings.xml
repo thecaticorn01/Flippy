@@ -1059,4 +1059,8 @@
     <string name="ai_install">Installa plugin</string>
     <string name="ai_installed">Installato: %1$s</string>
     <string name="ai_saved">Provider salvato</string>
+    <string name="settings_root_title">Accesso root</string>
+    <string name="settings_root_checking">Verifica…</string>
+    <string name="settings_root_yes">Root rilevato</string>
+    <string name="settings_root_no">Nessun root</string>
 </resources>

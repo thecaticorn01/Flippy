@@ -1059,4 +1059,8 @@
     <string name="ai_install">플러그인 설치</string>
     <string name="ai_installed">설치됨: %1$s</string>
     <string name="ai_saved">제공자가 저장되었습니다</string>
+    <string name="settings_root_title">루트 권한</string>
+    <string name="settings_root_checking">확인 중…</string>
+    <string name="settings_root_yes">루트 감지됨</string>
+    <string name="settings_root_no">루트 없음</string>
 </resources>

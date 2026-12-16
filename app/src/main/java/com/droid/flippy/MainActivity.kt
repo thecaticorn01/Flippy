@@ -3923,7 +3923,27 @@ fun SettingsScreen(spamViewModel: SpamViewModel, flippyViewModel: FlippyViewMode
                         shape = RoundedCornerShape(28.dp),
                         contentPadding = 0.dp
                     ) {
-                        Column {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            val rootStatus by produceState<RootStatus?>(initialValue = null) {
+                                value = withContext(Dispatchers.IO) { RootDetector.status(context) }
+                            }
+                            SettingsItem {
+                                Icon(Icons.Default.Shield, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                                Spacer(Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(stringResource(R.string.settings_root_title), style = MaterialTheme.typography.bodyLarge)
+                                    Text(
+                                        when {
+                                            rootStatus == null -> stringResource(R.string.settings_root_checking)
+                                            rootStatus!!.rooted ->
+                                                stringResource(R.string.settings_root_yes) + " · " + rootStatus!!.label
+                                            else -> stringResource(R.string.settings_root_no)
+                                        },
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
                             SettingsItem(onClick = { uriHandler.openUri("https://github.com/thecaticorn01") }) {
                                 Icon(Icons.Default.Circle, null, tint = accentColor, modifier = Modifier.size(24.dp))
                                 Spacer(Modifier.width(12.dp))
