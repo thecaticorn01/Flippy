@@ -1405,4 +1405,11 @@
     <string name="functions_search_empty">Нет функций по вашему запросу</string>
     <string name="cd_clear">Очистить</string>
     <string name="nrf_scanner_vendor_oui">Производитель (OUI)</string>
+
+    <!-- NFC card database (Dolphy-Enhanced) -->
+    <string name="card_db_title">База карт</string>
+    <string name="card_db_desc">Справочник NFC, транспортных и пропускных карт</string>
+    <string name="card_db_search">Поиск карты, чипа, AID</string>
+    <string name="card_db_all">Все</string>
+    <string name="card_db_count">%1$d карт</string>
 </resources>

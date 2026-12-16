@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Nfc
@@ -80,6 +81,12 @@ fun NfcToolsScreen(navController: NavController) {
             stringResource(R.string.nfc_emulate_description),
             Icons.Outlined.Nfc,
             "other/nfc_emulator_list",
+        ),
+        NfcTool(
+            stringResource(R.string.card_db_title),
+            stringResource(R.string.card_db_desc),
+            Icons.Outlined.CreditCard,
+            "other/card_database",
         ),
     )
 

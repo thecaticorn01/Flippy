@@ -1468,4 +1468,11 @@
     <string name="functions_search_empty">No function matches your search</string>
     <string name="cd_clear">Clear</string>
     <string name="nrf_scanner_vendor_oui">Vendor (OUI)</string>
+
+    <!-- NFC card database (Dolphy-Enhanced) -->
+    <string name="card_db_title">Card Database</string>
+    <string name="card_db_desc">NFC, transit and access card reference</string>
+    <string name="card_db_search">Search a card, a chip, an AID</string>
+    <string name="card_db_all">All</string>
+    <string name="card_db_count">%1$d cards</string>
 </resources>
