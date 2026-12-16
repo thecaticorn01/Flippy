@@ -1462,4 +1462,9 @@
     <string name="usb_ir_connected_title">IR module connected</string>
     <string name="usb_ir_connected_desc">External USB-C IR module is ready to transmit commands</string>
     <string name="dont_show_again">Don\'t show again</string>
+
+    <!-- Functions search (Dolphy-Enhanced) -->
+    <string name="functions_search_hint">Search a function</string>
+    <string name="functions_search_empty">No function matches your search</string>
+    <string name="cd_clear">Clear</string>
 </resources>

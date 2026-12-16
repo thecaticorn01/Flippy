@@ -1399,4 +1399,9 @@
     <string name="usb_ir_connected_title">Подключен IR модуль</string>
     <string name="usb_ir_connected_desc">Внешний USB-C IR модуль готов к отправке команд</string>
     <string name="dont_show_again">Больше не показывать</string>
+
+    <!-- Functions search (Dolphy-Enhanced) -->
+    <string name="functions_search_hint">Поиск функции</string>
+    <string name="functions_search_empty">Нет функций по вашему запросу</string>
+    <string name="cd_clear">Очистить</string>
 </resources>
