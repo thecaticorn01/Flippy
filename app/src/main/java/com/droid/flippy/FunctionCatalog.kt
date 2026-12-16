@@ -78,6 +78,7 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
         FunctionDestination(Icons.Default.QrCodeScanner, stringResource(R.string.other_qr_tools), stringResource(R.string.other_qr_tools_desc), "other/qr_tools", OtherSections.OTHER),
         FunctionDestination(Icons.Filled.WifiOff, stringResource(R.string.network_hub_title), stringResource(R.string.network_hub_card_description), "other/network_diagnostic_hub", OtherSections.OTHER),
         FunctionDestination(Icons.Default.Cast, stringResource(R.string.cast_menu_title), stringResource(R.string.cast_menu_desc), "other/tv_cast_menu", OtherSections.OTHER),
+        FunctionDestination(Icons.Default.AutoAwesome, stringResource(R.string.ai_title), stringResource(R.string.ai_card_desc), "other/ai_module", OtherSections.OTHER),
         FunctionDestination(Icons.Default.Router, stringResource(R.string.lan_tools_title), stringResource(R.string.lan_tools_subtitle), "other/lan_scanner", OtherSections.OTHER),
     ) + plugins(OtherSections.OTHER)
 

@@ -1054,6 +1054,7 @@ fun MainScaffold(
             composable("nfc_tools") { NfcToolsScreen(screenNavController) }
             composable("other/nfc_tools") { NfcToolsScreen(screenNavController) }
             composable("other/card_database") { com.droid.flippy.nfc.ui.CardCatalogScreen(screenNavController) }
+            composable("other/ai_module") { com.droid.flippy.plugin.ai.AiModuleScreen(screenNavController) }
             composable("nfc_erase") { NfcEraseScreen(screenNavController, nfcViewModel) }
             composable("other/nfc_erase") { NfcEraseScreen(screenNavController, nfcViewModel) }
             composable("nfc_write_menu") { NfcWriteMenuScreen(screenNavController, nfcViewModel) }
